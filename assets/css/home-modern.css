@@ -1,0 +1,495 @@
+/* assets/css/home-modern.css  (NEON COLORFUL) */
+.page-home{
+  --bg0:#060613;
+  --bg1:#090a1e;
+
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.70);
+
+  /* neon palette */
+  --c1:#22d3ee; /* cyan */
+  --c2:#a78bfa; /* purple */
+  --c3:#fb7185; /* pink */
+  --c4:#fbbf24; /* amber */
+  --c5:#34d399; /* green */
+
+  --glass: rgba(255,255,255,.06);
+  --stroke: rgba(255,255,255,.12);
+}
+
+/* Animated mesh background */
+body.page-home{
+  position: relative;
+  background: linear-gradient(180deg, var(--bg0), var(--bg1));
+  overflow-x: hidden;
+}
+
+body.page-home::before{
+  content:"";
+  position: fixed;
+  inset:-30vmax;
+  z-index:-2;
+  background:
+    radial-gradient(700px 520px at 12% 10%, rgba(34,211,238,.28), transparent 60%),
+    radial-gradient(700px 520px at 88% 18%, rgba(167,139,250,.24), transparent 60%),
+    radial-gradient(700px 520px at 20% 95%, rgba(251,113,133,.20), transparent 58%),
+    radial-gradient(700px 520px at 85% 92%, rgba(52,211,153,.18), transparent 58%),
+    radial-gradient(900px 620px at 55% 55%, rgba(251,191,36,.10), transparent 62%),
+    linear-gradient(120deg, rgba(34,211,238,.06), rgba(167,139,250,.06), rgba(251,113,133,.05));
+  filter: blur(22px) saturate(1.25);
+  animation: meshMove 10s ease-in-out infinite alternate;
+  transform: translateZ(0);
+}
+
+body.page-home::after{
+  content:"";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.05), transparent 30%),
+    radial-gradient(circle at 80% 60%, rgba(255,255,255,.04), transparent 28%),
+    radial-gradient(circle at 45% 85%, rgba(255,255,255,.03), transparent 26%);
+  opacity: .55;
+  mix-blend-mode: overlay;
+}
+
+@keyframes meshMove{
+  from { transform: translate3d(0,0,0) scale(1); }
+  to   { transform: translate3d(22px,-14px,0) scale(1.03); }
+}
+
+/* ===== HERO ===== */
+.page-home .home-hero{
+  position: relative;
+  margin: 18px 0 26px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.page-home .home-hero__bg{
+  position:absolute;
+  inset:-40px;
+  background:
+    radial-gradient(560px 420px at var(--hx, 20%) var(--hy, 30%), rgba(34,211,238,.55), transparent 62%),
+    radial-gradient(520px 420px at calc(var(--hx, 20%) + 60%) calc(var(--hy, 30%) + 5%), rgba(167,139,250,.50), transparent 62%),
+    radial-gradient(520px 420px at 60% 120%, rgba(251,113,133,.25), transparent 60%),
+    conic-gradient(from 200deg at 60% 40%,
+      rgba(34,211,238,.14),
+      rgba(251,113,133,.12),
+      rgba(251,191,36,.10),
+      rgba(52,211,153,.10),
+      rgba(167,139,250,.14),
+      rgba(34,211,238,.14)
+    );
+  filter: blur(18px) saturate(1.35);
+  animation: heroFloat 8s ease-in-out infinite alternate;
+}
+
+@keyframes heroFloat{
+  from { transform: translate3d(0,0,0) scale(1); }
+  to   { transform: translate3d(16px,-10px,0) scale(1.02); }
+}
+
+/* FIX: Banner rõ – không blur nền phía sau */
+.page-home .home-hero{
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 300px;
+  padding: 18px;              /* tạo khoảng cách đẹp */
+  display: flex;
+  align-items: center;
+}
+
+/* card chữ chỉ chiếm bên trái và KHÔNG blur */
+.page-home .home-hero__card{
+  position: relative;
+  z-index: 2;
+
+  max-width: 720px;
+  width: min(720px, 100%);
+  padding: 24px;
+
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,.16);
+
+  /* quan trọng: bỏ blur */
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  /* nền tối trong suốt + nhẹ gradient để chữ dễ đọc */
+  background: linear-gradient(
+    90deg,
+    rgba(6,6,19,.72) 0%,
+    rgba(6,6,19,.52) 55%,
+    rgba(6,6,19,.20) 100%
+  );
+
+  box-shadow:
+    0 22px 70px rgba(0,0,0,.40),
+    0 0 0 1px rgba(255,255,255,.06) inset;
+}
+
+
+.page-home .home-hero__kicker{
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 18px rgba(34,211,238,.10));
+}
+
+.page-home .home-hero__title{
+  margin: 10px 0 8px;
+  font-size: 32px;
+  line-height: 1.12;
+  background: linear-gradient(90deg, #ffffff, rgba(34,211,238,.95), rgba(167,139,250,.95));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 18px 60px rgba(0,0,0,.35);
+}
+
+.page-home .home-hero__desc{
+  margin: 0 0 16px;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+/* Buttons: animated neon gradient */
+.page-home .home-hero__actions{
+  display:flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.page-home .btn-modern{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  color: rgba(255,255,255,.92);
+  text-decoration:none;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  user-select:none;
+  will-change: transform;
+}
+
+.page-home .btn-modern:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 18px 60px rgba(0,0,0,.42);
+  filter: brightness(1.06);
+}
+.page-home .btn-modern:active{ transform: translateY(1px); }
+
+.page-home .btn-primary{
+  border: 0;
+  background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3), var(--c4));
+  background-size: 220% 220%;
+  animation: gradFlow 4.8s ease infinite;
+  box-shadow:
+    0 18px 70px rgba(34,211,238,.16),
+    0 14px 50px rgba(167,139,250,.12);
+}
+
+.page-home .btn-ghost{
+  background: rgba(255,255,255,.04);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.06) inset;
+}
+
+@keyframes gradFlow{
+  0%{ background-position: 0% 50%; }
+  50%{ background-position: 100% 50%; }
+  100%{ background-position: 0% 50%; }
+}
+
+/* Section title: neon underline */
+.page-home .section-header{
+  position: relative;
+}
+
+.page-home .section-title{
+  position: relative;
+  display:inline-block;
+  color: var(--text);
+  letter-spacing: .02em;
+}
+
+.page-home .section-title::after{
+  content:"";
+  display:block;
+  height: 3px;
+  width: 70%;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+  filter: drop-shadow(0 10px 22px rgba(34,211,238,.18));
+}
+
+.page-home .section-title--new{
+  background: linear-gradient(90deg, var(--c1), var(--c2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ===== REVEAL (blur -> clear) ===== */
+.page-home .reveal{
+  opacity: 0;
+  transform: translateY(16px) scale(.985);
+  filter: blur(10px);
+  transition:
+    opacity .75s ease,
+    transform .75s cubic-bezier(.2,.9,.2,1),
+    filter .75s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.page-home .reveal.is-visible{
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* ===== CARD: gradient border + glow + shine ===== */
+.page-home .manga-card{
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 18px 70px rgba(0,0,0,.25);
+  transform: translateZ(0);
+}
+
+.page-home .manga-card::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius: 20px;
+  background: conic-gradient(from 180deg,
+    rgba(34,211,238,.75),
+    rgba(167,139,250,.70),
+    rgba(251,113,133,.70),
+    rgba(251,191,36,.55),
+    rgba(52,211,153,.55),
+    rgba(34,211,238,.75)
+  );
+  opacity: .0;
+  filter: blur(10px);
+  transition: opacity .25s ease;
+  pointer-events:none;
+  z-index: 0;
+}
+
+.page-home .manga-card:hover::after{
+  opacity: .28;
+}
+
+.page-home .manga-card::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  pointer-events:none;
+  background:
+    radial-gradient(260px 260px at var(--mx, 50%) var(--my, 30%), rgba(255,255,255,.18), transparent 60%),
+    linear-gradient(120deg, transparent 30%, rgba(255,255,255,.12), transparent 70%);
+  opacity: 0;
+  transition: opacity .25s ease;
+  z-index: 1;
+}
+
+.page-home .manga-card:hover::before{ opacity: 1; }
+
+.page-home .manga-thumbnail{
+  position: relative;
+  overflow: hidden;
+}
+
+.page-home .manga-thumbnail img{
+  width: 100%;
+  height: auto;
+  display:block;
+  transform: scale(1);
+  transition: transform .35s ease, filter .35s ease;
+  filter: saturate(1.15) contrast(1.04);
+}
+
+.page-home .manga-card:hover .manga-thumbnail img{
+  transform: scale(1.055);
+  filter: saturate(1.25) contrast(1.06);
+}
+
+/* Shimmer loading overlay */
+.page-home .manga-thumbnail.img-loading::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(90deg,
+    rgba(255,255,255,.05),
+    rgba(34,211,238,.16),
+    rgba(167,139,250,.16),
+    rgba(255,255,255,.05)
+  );
+  transform: translateX(-60%);
+  animation: shimmer 1.05s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes shimmer{
+  to { transform: translateX(60%); }
+}
+
+/* Badges: neon */
+.page-home .badge{
+  position:absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(12,10,9,.94);
+  border: 1px solid rgba(255,255,255,.35);
+  box-shadow: 0 14px 40px rgba(0,0,0,.25);
+  z-index: 2;
+}
+
+.page-home .badge-hot{
+  background: linear-gradient(90deg, #fb7185, #f97316, #fbbf24);
+  animation: pulse 1.7s ease-in-out infinite;
+  filter: drop-shadow(0 14px 30px rgba(251,113,133,.18));
+}
+
+.page-home .badge-new{
+  background: linear-gradient(90deg, #22d3ee, #a78bfa, #fb7185);
+  animation: pulse 2.1s ease-in-out infinite;
+  filter: drop-shadow(0 14px 30px rgba(34,211,238,.16));
+}
+
+@keyframes pulse{
+  0%,100%{ transform: translateY(0); filter: brightness(1); }
+  50%{ transform: translateY(-1px); filter: brightness(1.10); }
+}
+
+/* ===== Reduce Motion ===== */
+@media (prefers-reduced-motion: reduce){
+  body.page-home::before,
+  .page-home .home-hero__bg,
+  .page-home .btn-primary,
+  .page-home .badge-hot,
+  .page-home .badge-new,
+  .page-home .manga-thumbnail.img-loading::after{
+    animation: none !important;
+  }
+  .page-home .reveal{
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .page-home .btn-modern,
+  .page-home .manga-thumbnail img{
+    transition: none !important;
+  }
+}
+/* ===== HERO SLIDER (Banner) ===== */
+.page-home .home-hero{
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* Slider nằm phía sau card chữ */
+.page-home .hero-slider{
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.page-home .hero-slide{
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity .8s ease, transform 2.8s ease;
+}
+
+.page-home .hero-slide.is-active{
+  opacity: 1;
+  transform: scale(1.00);
+}
+
+.page-home .hero-slide img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.15) contrast(1.05);
+}
+
+/* Overlay để chữ dễ đọc + màu mè hơn */
+.page-home .hero-slider__overlay{
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6,6,19,.82) 0%, rgba(6,6,19,.55) 38%, rgba(6,6,19,.18) 70%, rgba(6,6,19,0) 100%),
+    radial-gradient(520px 420px at 18% 35%, rgba(34,211,238,.18), transparent 60%),
+    radial-gradient(520px 420px at 70% 40%, rgba(167,139,250,.18), transparent 60%),
+    radial-gradient(520px 420px at 85% 70%, rgba(251,113,133,.14), transparent 60%);
+  pointer-events: none;
+}
+
+/* Đưa card chữ lên trên slider */
+.page-home .home-hero__card{
+    max-width: 520px;   /* <-- giảm để lộ slide nhiều hơn */
+  width: min(520px, 100%);
+  position: relative;
+  z-index: 2;
+}
+
+/* Dots */
+.page-home .hero-dots{
+  position: absolute;
+  left: 22px;
+  bottom: 18px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.page-home .hero-dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.30);
+  background: rgba(255,255,255,.18);
+  cursor: pointer;
+  padding: 0;
+}
+
+.page-home .hero-dot.is-active{
+  background: linear-gradient(90deg, #22d3ee, #a78bfa, #fb7185);
+  border-color: rgba(255,255,255,.45);
+  box-shadow: 0 10px 24px rgba(34,211,238,.18);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .page-home .hero-slide{
+    transition: none !important;
+    transform: none !important;
+  }
+}
